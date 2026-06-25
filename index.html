@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI engineer — hard mode roadmap</title>
+<meta name="description" content="A 6-month, 8-phase AI engineering skill tracker with local progress saving.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="stars-bg" id="starsBg"></div>
+<div class="aurora"></div>
+
+<div class="app">
+
+  <header class="control-bar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div>
+        <p class="eyebrow">AI engineer · hard mode</p>
+        <h1>6-month roadmap</h1>
+      </div>
+    </div>
+    <div class="control-actions">
+      <button id="exportBtn" class="btn" type="button">Export</button>
+      <label class="btn file-btn">
+        Import
+        <input type="file" id="importInput" accept="application/json" hidden>
+      </label>
+      <button id="resetBtn" class="btn btn-danger" type="button">Reset</button>
+    </div>
+  </header>
+
+  <!-- Live countdown hero -->
+  <section class="hero-section" aria-label="Mission countdown">
+    <p class="greeting" id="greeting">✨ Let's do this</p>
+    <div class="countdown-display">
+      <div class="cd-block">
+        <span class="cd-val mono" id="cdDays">182</span>
+        <span class="cd-unit">days</span>
+      </div>
+      <span class="cd-sep" aria-hidden="true">:</span>
+      <div class="cd-block">
+        <span class="cd-val mono" id="cdHours">00</span>
+        <span class="cd-unit">hrs</span>
+      </div>
+      <span class="cd-sep" aria-hidden="true">:</span>
+      <div class="cd-block">
+        <span class="cd-val mono" id="cdMins">00</span>
+        <span class="cd-unit">min</span>
+      </div>
+      <span class="cd-sep" aria-hidden="true">:</span>
+      <div class="cd-block">
+        <span class="cd-val mono" id="cdSecs">00</span>
+        <span class="cd-unit">sec</span>
+      </div>
+    </div>
+    <p class="countdown-subtitle">until you become an AI engineer ✨</p>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-row" aria-label="Progress overview">
+    <div class="stat-card">
+      <span class="stat-icon" aria-hidden="true">⚡</span>
+      <div class="stat-body">
+        <span class="stat-value"><span id="hoursLogged">0</span><span class="stat-denom"> / <span id="hoursTarget">650</span>h</span></span>
+        <span class="stat-label">hours logged</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon" aria-hidden="true">🎯</span>
+      <div class="stat-body">
+        <span class="stat-value"><span id="topicsDone">0</span><span class="stat-denom"> / <span id="topicsTarget">77</span></span></span>
+        <span class="stat-label">skills checked</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon" aria-hidden="true">📅</span>
+      <div class="stat-body">
+        <span class="stat-value"><span id="todayHours">0</span><span class="stat-denom">h / 5h</span></span>
+        <span class="stat-label">today's hours</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Progress rail -->
+  <div class="rail-wrap">
+    <div class="rail" id="rail" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Overall curriculum progress">
+      <div class="rail-fill" id="railFill"></div>
+    </div>
+    <span class="rail-pct mono" id="railPct">0%</span>
+  </div>
+
+  <!-- Progress report -->
+  <section class="progress-report" aria-label="Progress report">
+    <h2 class="report-title">Your Progress Report ✨</h2>
+    <div class="report-cards">
+      <div class="report-card">
+        <span class="report-card-icon">🎯</span>
+        <span class="report-card-label">Current Phase</span>
+        <span class="report-card-value" id="currentPhaseText">—</span>
+      </div>
+      <div class="report-card">
+        <span class="report-card-icon">⚡</span>
+        <span class="report-card-label">Pace</span>
+        <span class="report-card-value" id="paceStatus">—</span>
+      </div>
+      <div class="report-card">
+        <span class="report-card-icon">🏁</span>
+        <span class="report-card-label">Est. Finish</span>
+        <span class="report-card-value" id="projectedDate">—</span>
+      </div>
+      <div class="report-card">
+        <span class="report-card-icon">📊</span>
+        <span class="report-card-label">Daily Avg</span>
+        <span class="report-card-value" id="dailyAvg">—</span>
+      </div>
+    </div>
+
+    <div class="phase-breakdown" id="phaseBreakdown" aria-label="Phase progress"></div>
+
+    <div class="quote-card" aria-live="polite">
+      <span class="quote-sparkle" aria-hidden="true">✦</span>
+      <p class="quote-text" id="quoteText">Loading your daily motivation…</p>
+      <span class="quote-sparkle" aria-hidden="true">✦</span>
+    </div>
+  </section>
+
+  <!-- Hour log -->
+  <section class="log-panel">
+    <div class="log-row">
+      <span class="log-label">Log today's hours</span>
+      <div class="log-buttons">
+        <button class="btn btn-log" type="button" data-hours="0.5">+0.5h</button>
+        <button class="btn btn-log" type="button" data-hours="1">+1h</button>
+        <button class="btn btn-log" type="button" data-hours="2">+2h</button>
+        <button class="btn btn-log" type="button" data-hours="4">+4h</button>
+        <button class="btn btn-ghost" type="button" id="undoLog">Undo last</button>
+      </div>
+    </div>
+    <div class="log-row">
+      <label for="startDateInput">Start date</label>
+      <input type="date" id="startDateInput">
+      <span class="hint">Sets the 182-day countdown</span>
+    </div>
+  </section>
+
+  <main class="stage-list" id="stageList" aria-label="Roadmap phases"></main>
+
+  <footer class="site-footer">
+    <p>Progress saved in this browser only. Export regularly as a backup. 💜</p>
+  </footer>
+
+</div>
+
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
